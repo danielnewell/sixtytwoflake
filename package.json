@@ -1,0 +1,27 @@
+{
+  "name": "sixtytwoflake",
+  "version": "1.0.0",
+  "description": "Snowflakes stored in a b62 format",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielnewell/sixtytwoflake.git"
+  },
+  "keywords": [
+    "snowflake",
+    "id"
+  ],
+  "author": "Daniel Newell",
+  "license": "MPL-2.0",
+  "bugs": {
+    "url": "https://github.com/danielnewell/sixtytwoflake/issues"
+  },
+  "homepage": "https://github.com/danielnewell/sixtytwoflake#readme",
+  "dependencies": {
+    "base62": "^2.0.2",
+    "snowflake-id": "^1.1.0"
+  }
+}
