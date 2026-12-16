@@ -1,0 +1,119 @@
+{
+  "measuredAt": "2026-12-16T04:46:39.699Z",
+  "nodeVersion": "v22.21.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "benchmarks": {
+    "encodeBase62_new": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 26.726,
+      "opsPerSec": 3741639.77,
+      "checksum": 1090450
+    },
+    "encodeBase62_legacy_1_0_1": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 31.506,
+      "opsPerSec": 3173956.59,
+      "checksum": 1090450
+    },
+    "decodeBase62_new": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 33.161,
+      "opsPerSec": 3015590.6,
+      "checksum": 50656
+    },
+    "decodeIdentifier_new": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 41.742,
+      "opsPerSec": 2395680.57,
+      "checksum": 1759256448
+    },
+    "singleGenerate_new": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 37.989,
+      "opsPerSec": 2632361.17,
+      "checksum": 1100000
+    },
+    "singleGenerate_legacy_1_0_1_reference": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 312.195,
+      "opsPerSec": 320312.71,
+      "checksum": 1100000
+    },
+    "singleGenerate_legacy_1_0_1_published": {
+      "iterations": 20000,
+      "samples": 3,
+      "medianMs": 457.012,
+      "opsPerSec": 43762.53,
+      "checksum": 220000
+    },
+    "batchConstruction_new": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 32.409,
+      "opsPerSec": 3085562.65,
+      "checksum": 996712
+    },
+    "batchConstruction_legacy_1_0_1_reference": {
+      "iterations": 100000,
+      "samples": 3,
+      "medianMs": 239.589,
+      "opsPerSec": 417380.85,
+      "checksum": 996712
+    }
+  },
+  "sequenceExhaustion": {
+    "legacy": {
+      "duplicateAt": 4097,
+      "uniqueCount": 4096,
+      "clockCalls": 4103,
+      "elapsedMs": 9.744
+    },
+    "newSynchronous": {
+      "errorName": "SequenceExhaustedError",
+      "duplicate": false,
+      "uniqueCount": 4096,
+      "throwElapsedMs": 0.164
+    },
+    "newAsynchronous": {
+      "duplicate": false,
+      "nextSequence": 0,
+      "waitedMs": 5.688
+    }
+  },
+  "dependencies": {
+    "newRuntimeDependencies": 0,
+    "legacyPublishedRuntimeDependencies": 2,
+    "legacyPublishedInstalledPackages": 5,
+    "newInstalledRuntimePackages": 0
+  },
+  "notes": [
+    "Timings are local measurements and are not production sizing.",
+    "The legacy reference preserves 1.0.1 bit, sequence and base62 behavior; it uses BigInt decimal conversion instead of the deprecated hex2dec helper.",
+    "Published 1.0.1 stateful generation is measured directly from the pinned sixtytwoflake-legacy development package.",
+    "The legacy reference is used for the base62 path, batch construction (1.0.1 had no deterministic API) and exhaustion behavior.",
+    "Memory figures are approximate retained V8 heap after manual GC.",
+    "Database-coordinated allocator throughput is outside this library benchmark."
+  ],
+  "memory": {
+    "newIdentifierStrings": {
+      "itemCount": 50000,
+      "retainedBytesApprox": 2000384,
+      "bytesPerItemApprox": 40.01,
+      "retainedLengthSum": 496712
+    },
+    "legacyReferenceIdentifierStrings": {
+      "itemCount": 50000,
+      "retainedBytesApprox": 2000440,
+      "bytesPerItemApprox": 40.01,
+      "retainedLengthSum": 496712
+    },
+    "note": "Approximate retained V8 heap after manual GC for 50,000 identifier strings; local measurement only."
+  }
+}

@@ -1,10 +1,49 @@
 {
   "name": "sixtytwoflake",
-  "version": "1.0.0",
-  "description": "Snowflakes stored in a b62 format",
-  "main": "index.js",
+  "version": "2.0.0-rc.0",
+  "description": "Base62 Snowflake identifiers with deterministic construction and safe stateful generation",
+  "main": "./dist/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "docs/API.md",
+    "docs/COMPATIBILITY.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/build.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.esm.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:unit": "node --test test/*.test.mjs",
+    "benchmark": "npm run build && node --expose-gc benchmark/benchmark.mjs",
+    "verify:package": "npm run build && node scripts/verify-package.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run verify:package",
+    "prepack": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -12,7 +51,8 @@
   },
   "keywords": [
     "snowflake",
-    "id"
+    "id",
+    "base62"
   ],
   "author": "Daniel Newell",
   "license": "MPL-2.0",
@@ -20,8 +60,13 @@
     "url": "https://github.com/danielnewell/sixtytwoflake/issues"
   },
   "homepage": "https://github.com/danielnewell/sixtytwoflake#readme",
-  "dependencies": {
-    "base62": "^2.0.2",
-    "snowflake-id": "^1.1.0"
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "sixtytwoflake-legacy": "npm:sixtytwoflake@1.0.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }
